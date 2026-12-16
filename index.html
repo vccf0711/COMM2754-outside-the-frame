@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive exploration of automated image cropping and user control.">
+
+    <title>Outside the Frame</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Homepage -->
+
+    <header class="hero" id="top">
+
+        <div class="hero-top">
+
+            <a class="wordmark" href="#top" aria-label="Outside the Frame home">
+                <span class="frame-mark" aria-hidden="true"></span>
+                OTF.
+            </a>
+
+            <span>COMM2754 / DIGITAL MEDIA</span>
+
+            <a class="nav-link" href="#experiment">
+                The cropping lab
+                <span aria-hidden="true">↘</span>
+            </a>
+
+        </div>
+
+        <div class="hero-content">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    An interactive exploration / 01
+                </p>
+
+                <h1>
+                    Outside
+                    <span>the Frame<span class="accent">.</span></span>
+                </h1>
+
+                <h2>Who decides what we see?</h2>
+
+                <p class="hero-description">
+                    When images are cropped to fit our screens,
+                    what happens to the information left outside
+                    the frame?
+                </p>
+
+                <a class="primary-button" href="#experiment">
+                    Explore the experiment
+                    <span aria-hidden="true">↘</span>
+                </a>
+
+            </div>
+
+            <figure class="hero-visual">
+
+                <div class="hero-image">
+
+                    <img src="images/case08-monalisa.jpg" alt="Visitors gathered around the Mona Lisa">
+
+                    <div class="hero-frame" aria-hidden="true"></div>
+
+                    <span class="frame-tag" aria-hidden="true">
+                        INSIDE / OUTSIDE
+                    </span>
+
+                </div>
+
+                <figcaption>
+                    <span>FIG. 01 — Mona Lisa and Visitors</span>
+                    <span>008 / 008</span>
+                </figcaption>
+
+                <p class="credit">
+                    Photo:
+                    <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa_crowd.jpg">
+                        APK / Wikimedia Commons
+                    </a>
+                    ·
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                        CC BY-SA 4.0
+                    </a>.
+                    Illustrative frame added.
+                </p>
+
+            </figure>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>01 / Image cropping</span>
+            <span>02 / Visibility</span>
+            <span>03 / User control</span>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Interactive experiment -->
+
+        <section id="experiment" class="experiment">
+
+            <div class="section-intro">
+
+                <div>
+
+                    <p class="eyebrow">02 / The cropping lab</p>
+
+                    <h2>
+                        One image.<br>
+                        Different frames<span class="accent">.</span>
+                    </h2>
+
+                </div>
+
+                <p>
+                    Online platforms crop images to fit different
+                    layouts. Compare cropping methods and explore
+                    what is retained or left out. Does the preview
+                    reflect what you want to show?
+                </p>
+
+            </div>
+
+            <div class="experiment-guide">
+
+                <div>
+                    <span>01 / Explore</span>
+                    <p>Choose an image and try different cropping methods.</p>
+                </div>
+
+                <div>
+                    <span>02 / Evaluate</span>
+                    <p>Mark priority regions and check what each crop retains.</p>
+                </div>
+
+                <div>
+                    <span>03 / Intervene</span>
+                    <p>Use Custom Crop to change the rules and compare the results.</p>
+                </div>
+
+            </div>
+
+            <div class="collection-heading">
+
+                <label for="imageSelect" class="eyebrow">
+                    01 / Choose an image
+                </label>
+
+                <select id="imageSelect"></select>
+
+            </div>
+
+            <div class="image-strip" id="imageStrip" role="group" aria-label="Image collection">
+            </div>
+
+            <div class="lab-layout">
+
+                <!-- Cropping controls -->
+
+                <aside class="crop-controls" aria-labelledby="settingsTitle">
+
+                    <p class="eyebrow">02 / Settings</p>
+
+                    <h3 id="settingsTitle">Set the frame</h3>
+
+                    <div class="control-group">
+
+                        <label for="ratioSelect">
+                            Preview format
+                        </label>
+
+                        <select id="ratioSelect">
+
+                            <option value="1:1">
+                                1:1 — Square preview
+                            </option>
+
+                            <option value="4:5" selected>
+                                4:5 — Portrait preview
+                            </option>
+
+                            <option value="9:16">
+                                9:16 — Vertical preview
+                            </option>
+
+                            <option value="16:9">
+                                16:9 — Wide preview
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="cropSize">Crop area</label>
+
+                        <select id="cropSize" aria-describedby="areaHint">
+
+                            <option value="40" selected>
+                                40% — Close crop
+                            </option>
+
+                            <option value="70">
+                                70% — Medium crop
+                            </option>
+
+                            <option value="100">
+                                100% — Maximum area
+                            </option>
+
+                        </select>
+
+                        <p class="control-hint" id="areaHint">
+                            Percentage of the largest possible
+                            frame at this ratio.
+                        </p>
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="cropMode">
+                            Cropping method
+                        </label>
+
+                        <select id="cropMode">
+                            <option value="centre">
+                                Centre Crop
+                            </option>
+
+                            <option value="manual" selected>
+                                Manual Crop
+                            </option>
+
+                            <option value="detail">
+                                Detail Crop
+                            </option>
+
+                            <option value="smart">
+                                Smart Crop
+                            </option>
+
+                            <option value="custom">
+                                Custom Crop
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Manual position controls -->
+
+                    <div class="position-controls" id="manualControls">
+
+                        <div class="control-group">
+
+                            <label for="positionX">
+                                Horizontal position
+
+                                <output id="positionXValue" for="positionX">
+                                    50%
+                                </output>
+                            </label>
+
+                            <input type="range" id="positionX" min="0" max="100" value="50"
+                                aria-describedby="positionHint">
+
+                            <div class="range-labels">
+                                <span>Left</span>
+                                <span>Right</span>
+                            </div>
+
+                        </div>
+
+                        <div class="control-group">
+
+                            <label for="positionY">
+                                Vertical position
+
+                                <output id="positionYValue" for="positionY">
+                                    50%
+                                </output>
+                            </label>
+
+                            <input type="range" id="positionY" min="0" max="100" value="50"
+                                aria-describedby="positionHint">
+
+                            <div class="range-labels">
+                                <span>Top</span>
+                                <span>Bottom</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="control-hint" id="positionHint">
+                        Move the sliders to explore the image.
+                    </p>
+
+                    <!-- Custom crop settings -->
+                    <div class="custom-controls position-controls" id="customControls" hidden>
+
+                        <p class="eyebrow">Algorithm priorities</p>
+
+                        <h3>Rewrite the rules.</h3>
+
+                        <p class="control-hint">
+                            Set the priorities. Let the algorithm choose the crop.
+                        </p>
+
+                        <div class="control-group">
+                            <label for="detailWeight">
+                                Visual detail
+                                <output id="detailWeightValue">30</output>
+                            </label>
+
+                            <input type="range" id="detailWeight" min="0" max="100" value="30">
+                        </div>
+
+                        <p class="weight-description">
+                            Prioritise areas with stronger visual detail.
+                        </p>
+
+                        <div class="control-group">
+                            <label for="centreWeight">
+                                Centre position
+                                <output id="centreWeightValue">20</output>
+                            </label>
+
+                            <input type="range" id="centreWeight" min="0" max="100" value="20">
+                        </div>
+
+                        <p class="weight-description">
+                            Keep the crop closer to the image centre.
+                        </p>
+
+                        <div class="control-group">
+                            <label for="priorityWeight">
+                                User priority
+                                <output id="priorityWeightValue">80</output>
+                            </label>
+
+                            <input type="range" id="priorityWeight" min="0" max="100" value="80">
+                        </div>
+
+                        <p class="weight-description">
+                            Retain more of your marked regions.
+                        </p>
+
+                        <p class="control-hint" id="customHint"></p>
+
+                    </div>
+
+                    <button type="button" class="secondary-button" id="resetControls">
+
+                        Reset settings
+                        <span aria-hidden="true">↺</span>
+
+                    </button>
+
+                    <p class="compare-hint">
+                        For a fair comparison, keep the preview
+                        format and crop area the same when
+                        changing methods.
+                    </p>
+
+                </aside>
+
+                <!-- Live cropping results -->
+
+                <div class="lab-results">
+
+                    <div class="result-heading">
+
+                        <div>
+
+                            <p class="eyebrow" id="caseNumber">
+                                Case / 001
+                            </p>
+
+                            <h3 id="imageTitle">
+                                Bird on a Branch
+                            </h3>
+
+                        </div>
+
+                        <span class="method-tag" id="methodTag">
+                            Manual Crop
+                        </span>
+
+                    </div>
+
+                    <!-- Critical reflection -->
+
+                    <div class="reflection">
+
+                        <p class="eyebrow">
+                            Question the frame
+                        </p>
+
+                        <p id="imageQuestion">
+                            Does the crop preserve the whole bird or only part of its body?
+                        </p>
+
+                    </div>
+
+                    <div class="comparison-grid">
+
+                        <div class="image-display">
+
+                            <div class="image-heading">
+
+                                <p class="image-label">
+                                    A / Original image
+                                </p>
+
+                                <label class="toggle-label">
+
+                                    <input type="checkbox" id="showFrame" checked>
+
+                                    Show frame
+
+                                </label>
+
+                            </div>
+
+                            <div class="original-stage">
+
+                                <div class="original-wrap" id="originalWrap">
+
+                                    <img id="originalImage" src="images/case01-bird.jpg"
+                                        alt="A bird perched on a branch" draggable="false">
+
+                                    <div class="crop-frame" id="cropFrame" aria-hidden="true" hidden>
+                                    </div>
+
+                                    <div class="region-layer" id="regionLayer" aria-hidden="true">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <p class="image-meta" id="imageDimensions">
+                                Waiting for image...
+                            </p>
+
+                            <div class="region-entry">
+
+                                <button type="button" id="addRegion" class="region-button" aria-pressed="false">
+                                    + Add region
+                                </button>
+
+                                <p id="regionStatus" role="status">
+                                    No priority regions selected.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="crop-display">
+
+                            <div class="image-heading">
+
+                                <p class="image-label">
+                                    B / Generated preview
+                                </p>
+
+                            </div>
+
+                            <div class="preview-stage">
+
+                                <article class="preview-card" aria-label="Simulated digital media preview">
+
+                                    <div class="preview-top">
+
+                                        <span class="preview-dot" aria-hidden="true">
+                                        </span>
+
+                                        IMAGE PREVIEW
+
+                                        <span id="previewRatio">
+                                            4:5
+                                        </span>
+
+                                    </div>
+
+                                    <canvas id="cropCanvas" role="img" aria-label="Cropped preview">
+                                    </canvas>
+
+                                    <div class="preview-caption" id="previewTitle">
+                                        Bird on a Branch
+                                    </div>
+
+                                </article>
+
+                            </div>
+
+                            <p class="image-meta">
+                                Simulated media card — not a live platform.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p id="cropExplanation" class="decision-text">
+                        Waiting for the image to load.
+                    </p>
+
+                    <a class="comparison-link" href="#methodComparison">
+                        Compare cropping methods <span aria-hidden="true">↓</span>
+                    </a>
+
+                    <!-- User-defined regions -->
+                    <section class="priority-panel">
+
+                        <p class="eyebrow">User control / Priority regions</p>
+
+                        <h3>What matters to you?</h3>
+
+                        <p class="priority-intro">
+                            Use Add region to mark what matters to you.
+                            Compare its retention across methods or guide Custom Crop.
+                        </p>
+
+                        <div class="priority-actions">
+
+                            <button type="button" id="undoRegion" class="region-secondary">
+                                Undo last
+                            </button>
+
+                            <button type="button" id="clearRegions" class="region-secondary">
+                                Clear regions
+                            </button>
+
+                        </div>
+
+                        <div class="region-list" id="regionList" hidden></div>
+
+                        <p id="meanRegionRetention" class="mean-retention" hidden>
+                            Mean region retention: —
+                        </p>
+
+                        <p class="priority-note">
+                            Blue dashed frames represent your priorities.
+                            The green solid frame represents the current crop.
+                            Each selected region has equal importance in the
+                            mean retention calculation.
+                        </p>
+
+                    </section>
+
+                    <!-- Crop analysis -->
+                    <div class="visibility-report">
+
+                        <p class="eyebrow">03 / Results</p>
+
+                        <h3>Image area analysis</h3>
+
+                        <div class="report-grid">
+
+                            <div>
+
+                                <p>Image area retained</p>
+
+                                <span id="retainedPercent">—</span>
+
+                            </div>
+
+                            <div>
+
+                                <p>Image area excluded</p>
+
+                                <span id="excludedPercent">—</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="visibility-bar" aria-hidden="true">
+
+                            <div id="retainedBar"></div>
+
+                        </div>
+
+                        <p id="cropStatus" role="status" aria-live="polite">
+                            Waiting for image...
+                        </p>
+
+                        <p class="analysis-note">
+                            These figures measure image area,
+                            not how important or meaningful
+                            the remaining content is.
+                        </p>
+
+                    </div>
+
+                    <!-- Method comparison -->
+                    <section class="method-comparison" id="methodComparison">
+
+                        <p class="eyebrow">Method comparison</p>
+
+                        <h3>Compare the decisions.</h3>
+
+                        <p class="comparison-intro">
+                            Compare different cropping methods using the same
+                            image, format, crop area and priority regions.
+                        </p>
+
+                        <div class="comparison-actions">
+
+                            <button type="button" id="compareButton" class="region-button">
+                                Compare all methods
+                            </button>
+
+                            <a href="#settingsTitle" class="settings-link">
+                                Back to settings ↑
+                            </a>
+
+                        </div>
+
+                        <p id="comparisonStatus" role="status">
+                            Run a comparison using your current settings.
+                        </p>
+
+                        <div class="method-comparison-grid" id="comparisonGrid"></div>
+
+                        <p class="priority-note">
+                            Mean retention gives equal weight to each selected
+                            region. Crops with the same average can retain
+                            different content. Compare individual regions
+                            and the previews before judging the results.
+                        </p>
+
+                        <p class="priority-note">
+                            Manual Crop uses your current position settings.
+                            Custom Crop uses your selected algorithm weights.
+                            Region retention does not measure overall image
+                            quality or communicative meaning.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About the project -->
+
+        <section class="about" aria-labelledby="aboutTitle">
+
+            <div>
+
+                <p class="eyebrow">03 / Beyond the frame</p>
+
+                <h2 id="aboutTitle">
+                    What makes a good crop?
+                </h2>
+
+            </div>
+
+            <div>
+
+                <p>
+                    Cropping is not simply a technical adjustment.
+                    It shapes what becomes visible and what is
+                    excluded from digital media.
+                </p>
+
+                <p>
+                    Different cropping rules can retain the same
+                    amount of image area while showing very different
+                    content. Custom Crop explores how users can
+                    influence these automated decisions.
+                </p>
+
+                <p>
+                    Rather than finding a universally best crop,
+                    the project questions how visual importance
+                    is defined and who gets to decide.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Research context -->
+        <section class="project-context" aria-labelledby="contextTitle">
+
+            <p class="eyebrow">04 / Research context</p>
+
+            <h2 id="contextTitle">
+                Behind the decisions<span class="accent">.</span>
+            </h2>
+
+            <div class="context-grid">
+
+                <article class="context-item">
+
+                    <p class="eyebrow">01 / Representation</p>
+
+                    <h3>Framing and visibility</h3>
+
+                    <p>
+                        Framing involves selecting and emphasising
+                        particular aspects of reality (Entman, 1993).
+                        Image cropping offers a way to explore this
+                        process by making the inclusion and exclusion
+                        of visual information visible.
+                    </p>
+
+                </article>
+
+                <article class="context-item">
+
+                    <p class="eyebrow">02 / Algorithmic decisions</p>
+
+                    <h3>Code is not neutral</h3>
+
+                    <p>
+                        Marino (2018) approaches code as a cultural
+                        text shaped by human choices. The cropping
+                        methods in this project demonstrate how
+                        different computational rules produce
+                        different visual outcomes.
+                    </p>
+
+                </article>
+
+                <article class="context-item">
+
+                    <p class="eyebrow">03 / User agency</p>
+
+                    <h3>Who has control?</h3>
+
+                    <p>
+                        Yee et al. (2021) question the limitations
+                        of automated image cropping and emphasise
+                        user agency. Priority regions and Custom Crop
+                        explore how users might participate in
+                        automated visual decisions.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p class="context-note">
+                This project explores alternatives to automated
+                cropping decisions. It does not reproduce Twitter's
+                cropping model or measure demographic fairness
+                or audience responses.
+            </p>
+
+        </section>
+
+        <!-- References and credits -->
+        <section class="project-sources" aria-labelledby="sourcesTitle">
+
+            <p class="eyebrow">05 / Sources and credits</p>
+
+            <h2 id="sourcesTitle">Behind the project.</h2>
+
+            <div class="sources-grid">
+
+                <div class="source-group">
+
+                    <h3>Research references</h3>
+
+                    <p>
+                        Entman, R. M. (1993).
+                        <a href="https://doi.org/10.1111/j.1460-2466.1993.tb01304.x">
+                            Framing: Toward Clarification of a Fractured Paradigm.
+                        </a>
+                        Journal of Communication, 43(4), pp. 51–58.
+                    </p>
+
+                    <p>
+                        Marino, M. C. (2018).
+                        <a href="https://doi.org/10.4324/9781315730479-49">
+                            Reading Culture Through Code.
+                        </a>
+                        In: J. Sayers, ed.
+                        The Routledge Companion to Media Studies
+                        and Digital Humanities.
+                        Routledge, pp. 472–482.
+                    </p>
+
+                    <p>
+                        Yee, K., Tantipongpipat, U. and Mishra, S. (2021).
+                        <a href="https://doi.org/10.1145/3479594">
+                            Image Cropping on Twitter: Fairness Metrics,
+                            their Limitations, and the Importance of
+                            Representation, Design, and Agency.
+                        </a>
+                        Proceedings of the ACM on Human-Computer
+                        Interaction, 5(CSCW2), Article 450.
+                    </p>
+
+                    <h3>Technology</h3>
+
+                    <p>
+                        This website uses HTML, CSS, JavaScript and
+                        the Canvas API for image processing, interactive
+                        controls and crop visualisation.
+                    </p>
+
+                    <p>
+                        Smart Crop uses
+                        <a href="https://github.com/jwagner/smartcrop.js">
+                            Smartcrop.js v2.0.5
+                        </a>
+                        by Jonas Wagner, distributed under the
+                        <a href="https://github.com/jwagner/smartcrop.js/blob/main/LICENSE">
+                            MIT License
+                        </a>.
+                    </p>
+
+                    <p>
+                        Detail Crop, Custom Crop and region retention
+                        are implemented within the project's JavaScript
+                        code.
+                    </p>
+
+                </div>
+
+                <div class="source-group">
+
+                    <h3>Image credits</h3>
+
+                    <p>
+                        The photographs are sourced from Wikimedia
+                        Commons and used as experimental case images.
+                        Cropping and visual annotations are generated
+                        by this website.
+                    </p>
+
+                    <div class="image-credit-row">
+                        <span>001 / Bird on a Branch</span>
+                        <p>
+                            <a href="https://commons.wikimedia.org/wiki/File:Small_bird_perching_on_a_branch.jpg">
+                                Photo by Laitche
+                            </a>
+                            /
+                            <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                                CC BY-SA 4.0
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>002 / Cyclist at an Intersection</span>
+                        <p>
+                            <a href="https://commons.wikimedia.org/wiki/File:Cyclist_on_road_crossing.JPG">
+                                Sebastian Wallroth
+                            </a>
+                            / Public domain
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>003 / Street Musicians</span>
+                        <p>
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:Dixieland_quarter_performing_on_Charles_Bridge.jpg">
+                                Sage Ross
+                            </a>
+                            /
+                            <a href="https://creativecommons.org/licenses/by-sa/3.0/">
+                                CC BY-SA 3.0
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>004 / Street Cleaner</span>
+                        <p>
+                            <a href="https://commons.wikimedia.org/wiki/File:Amsterdam_street_cleaning.jpg">
+                                Ximeg
+                            </a>
+                            /
+                            <a href="https://creativecommons.org/licenses/by-sa/3.0/">
+                                CC BY-SA 3.0
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>005 / Climate Protest</span>
+                        <p>
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:Activist_holding_a_sign_with_the_message_%22Planet_Over_Profit%22_at_a_global_climate_strike_(51058376263).jpg">
+                                Ivan Radic
+                            </a>
+                            /
+                            <a href="https://creativecommons.org/licenses/by/2.0/">
+                                CC BY 2.0
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>006 / Station Sign</span>
+                        <p>
+                            <a href="https://commons.wikimedia.org/wiki/File:Marylebone_railway_station_-_DSCF0481.JPG">
+                                Rept0n1x
+                            </a>
+                            /
+                            <a href="https://creativecommons.org/licenses/by-sa/3.0/">
+                                CC BY-SA 3.0
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>007 / Landscape View</span>
+                        <p>
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:Taking_in_the_View_(e26bb435-bd6e-4fe3-92de-a6f7e8c155d8).JPG">
+                                NPS Photo / Emily Mesner
+                            </a>
+                            / Public domain in the United States
+                        </p>
+                    </div>
+
+                    <div class="image-credit-row">
+                        <span>008 / Mona Lisa and Visitors</span>
+                        <p>
+                            <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa_crowd.jpg">
+                                APK
+                            </a>
+                            /
+                            <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                                CC BY-SA 4.0
+                            </a>
+                        </p>
+                    </div>
+
+                    <p class="context-note">
+                        Cropped versions of Creative Commons images
+                        are provided under the corresponding image
+                        licences listed above.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <span>Outside the Frame / COMM2754</span>
+
+        <a href="#top">Back to top ↑</a>
+
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/smartcrop/2.0.5/smartcrop.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
